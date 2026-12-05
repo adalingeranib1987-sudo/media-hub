@@ -77,6 +77,7 @@ const el = {
   adminOnlyEls: document.querySelectorAll('[data-admin-only="true"]'),
   navNotifBadge: document.getElementById('nav-notif-badge'),
 
+  sidebarAccountCard: document.getElementById('sidebar-account-card'),
   accountSignedOut: document.getElementById('account-signed-out'),
   accountSignedIn: document.getElementById('account-signed-in'),
   openAuthBtn: document.getElementById('open-auth-btn'),
@@ -382,6 +383,8 @@ function updateAuthUI() {
   }
 
   if (user) {
+    if (el.sidebarAccountCard) el.sidebarAccountCard.classList.remove('hidden');
+    if (el.mobileAuthBtn) el.mobileAuthBtn.classList.remove('hidden');
     el.accountSignedOut.classList.add('hidden');
     el.accountSignedIn.classList.remove('hidden');
     el.accountDisplayName.textContent = user.display_name || user.username;
@@ -404,6 +407,8 @@ function updateAuthUI() {
     el.profileAvatarColor.value = color;
     el.profileColorHex.textContent = color;
   } else {
+    if (el.sidebarAccountCard) el.sidebarAccountCard.classList.add('hidden');
+    if (el.mobileAuthBtn) el.mobileAuthBtn.classList.add('hidden');
     el.accountSignedOut.classList.remove('hidden');
     el.accountSignedIn.classList.add('hidden');
     el.mobileAuthBtn.textContent = 'Sign In';
@@ -522,6 +527,9 @@ function applyRoute(rawPath) {
     }
   }
   switchView(resolved.view, { routePath: resolved.path, postId: resolved.postId });
+  if (resolved.openOwnerLogin && !state.user) {
+    openAuthModal();
+  }
 }
 
 function switchView(viewName, { routePath = null, postId = null } = {}) {
