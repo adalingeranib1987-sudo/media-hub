@@ -55,7 +55,7 @@
           <button type="button" id="mobile-theme-btn" class="icon-btn" aria-label="Toggle color theme" title="Toggle theme">
             <span class="theme-icon-slot" aria-hidden="true"></span>
           </button>
-          <button type="button" id="mobile-auth-btn" class="btn btn-sm btn-primary">Sign In</button>
+          <button type="button" id="mobile-auth-btn" class="btn btn-sm btn-primary hidden">Sign In</button>
           <button type="button" id="mobile-menu-toggle" class="icon-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="3" y1="6" x2="21" y2="6" />
@@ -266,8 +266,8 @@
             </button>
           </nav>
 
-          <!-- Account Widget -->
-          <div id="sidebar-account-card" class="account-card">
+          <!-- Account Widget (Owner-only: hidden from public visitors) -->
+          <div id="sidebar-account-card" class="account-card hidden">
             <div id="account-signed-out" class="account-signed-out">
               <p class="account-prompt">Owner sign-in to publish posts, announcements, and manage site content.</p>
               <button type="button" id="open-auth-btn" class="btn btn-primary btn-block">Owner Sign In</button>
