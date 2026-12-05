@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediaHub Pro — Creator Publishing &amp; Social Platform</title>
+  <meta name="description" content="MediaHub Pro is a modern creator publishing and social media studio for sharing posts, blogs, photos, videos, voice recordings, and YouTube embeds." />
+  <meta property="og:title" content="MediaHub Pro — Creator Publishing &amp; Social Platform" />
+  <meta property="og:description" content="Publish messages, long-form blogs, photos, videos, audio recordings, and YouTube videos in one cohesive creator workspace." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="/public/favicon.svg" />
+  <link rel="canonical" id="canonical-link" href="/" />
+  <script type="application/ld+json" id="jsonld-schema">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "MediaHub Pro",
+      "url": "/",
+      "description": "MediaHub Pro is a modern creator publishing and social media studio for sharing posts, blogs, photos, videos, voice recordings, and YouTube embeds.",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "/search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/public/css/tokens.css" />
+  <link rel="stylesheet" href="/public/css/layout.css" />
+  <link rel="stylesheet" href="/public/css/components.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="app-shell">
+    <!-- Mobile Topbar -->
+    <header class="mobile-topbar">
+      <div class="mobile-topbar-inner">
+        <a href="/" class="brand-lockup" aria-label="MediaHub Pro home">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z" />
+              <path d="M2 17l10 5 10-5" />
+              <path d="M2 12l10 5 10-5" />
+            </svg>
+          </div>
+          <span class="brand-name">MediaHub Pro</span>
+        </a>
+        <div class="mobile-topbar-actions">
+          <button type="button" id="mobile-theme-btn" class="icon-btn" aria-label="Toggle color theme" title="Toggle theme">
+            <span class="theme-icon-slot" aria-hidden="true"></span>
+          </button>
+          <button type="button" id="mobile-auth-btn" class="btn btn-sm btn-primary">Sign In</button>
+          <button type="button" id="mobile-menu-toggle" class="icon-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-drawer" class="mobile-drawer hidden" aria-label="Mobile menu">
+        <div class="mobile-drawer-group">
+          <span class="mobile-drawer-heading">Editorial</span>
+          <a href="/" class="mobile-drawer-link" data-route="/">Home</a>
+          <a href="/updates" class="mobile-drawer-link" data-route="/updates">Updates</a>
+          <a href="/articles" class="mobile-drawer-link" data-route="/articles">Articles</a>
+          <a href="/blog" class="mobile-drawer-link" data-route="/blog">Blog</a>
+          <a href="/photos" class="mobile-drawer-link" data-route="/photos">Photos</a>
+          <a href="/videos" class="mobile-drawer-link" data-route="/videos">Videos</a>
+          <a href="/audio" class="mobile-drawer-link" data-route="/audio">Audio</a>
+          <a href="/explore" class="mobile-drawer-link" data-route="/explore">Explore</a>
+          <a href="/search" class="mobile-drawer-link" data-route="/search">Search</a>
+        </div>
+        <div class="mobile-drawer-group">
+          <span class="mobile-drawer-heading">Studio</span>
+          <a href="/my-posts" class="mobile-drawer-link hidden" data-admin-only="true" data-route="/my-posts">My Posts</a>
+          <a href="/bookmarks" class="mobile-drawer-link" data-route="/bookmarks">Bookmarks</a>
+          <a href="/notifications" class="mobile-drawer-link hidden" data-admin-only="true" data-route="/notifications">Notifications</a>
+          <a href="/settings" class="mobile-drawer-link hidden" data-admin-only="true" data-route="/settings">Settings</a>
+          <a href="/admin" id="mobile-drawer-admin" class="mobile-drawer-link hidden" data-admin-only="true" data-route="/admin">Admin</a>
+        </div>
+        <div class="mobile-drawer-group">
+          <span class="mobile-drawer-heading">Info</span>
+          <a href="/about" class="mobile-drawer-link" data-route="/about">About</a>
+          <a href="/contact" class="mobile-drawer-link" data-route="/contact">Contact</a>
+          <a href="/privacy" class="mobile-drawer-link" data-route="/privacy">Privacy</a>
+          <a href="/terms" class="mobile-drawer-link" data-route="/terms">Terms</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- 3-Column Workspace -->
+    <div class="workspace-grid">
+      <!-- Left Navigation Rail (240px) -->
+      <aside class="sidebar-left" aria-label="Primary navigation">
+        <div class="sidebar-sticky">
+          <div class="brand-card">
+            <a href="/" class="brand-lockup" aria-label="MediaHub Pro home">
+              <div class="brand-mark" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                  <path d="M2 17l10 5 10-5" />
+                  <path d="M2 12l10 5 10-5" />
+                </svg>
+              </div>
+              <div class="brand-text">
+                <span class="brand-name">MediaHub Pro</span>
+                <span class="brand-tag">Creator Studio</span>
+              </div>
+            </a>
+            <button type="button" id="sidebar-theme-btn" class="icon-btn" aria-label="Toggle color theme" title="Toggle light/dark theme">
+              <span class="theme-icon-slot" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <nav class="side-nav" aria-label="Workspace views">
+            <span class="nav-section-label">Editorial</span>
+            <button type="button" class="nav-item active" data-view="dashboard" data-route="/" aria-current="page">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                  <polyline points="9 22 9 12 15 12 15 22" />
+                </svg>
+              </span>
+              <span class="nav-label">Home</span>
+            </button>
+
+            <button type="button" class="nav-item" data-view="updates" data-route="/updates">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                </svg>
+              </span>
+              <span class="nav-label">Updates</span>
+            </button>
+
+            <button type="button" class="nav-item" data-view="articles" data-route="/articles">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                </svg>
+              </span>
+              <span class="nav-label">Articles</span>
+            </button>
+
+            <button type="button" class="nav-item" data-view="blog" data-route="/blog">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20h9" />
+                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                </svg>
+              </span>
+              <span class="nav-label">Blog</span>
+            </button>
+
+            <button type="button" class="nav-item" data-view="photos" data-route="/photos">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                  <circle cx="8.5" cy="8.5" r="1.5" />
+                  <polyline points="21 15 16 10 5 21" />
+                </svg>
+              </span>
+              <span class="nav-label">Photos</span>
+            </button>
+
+            <button type="button" class="nav-item" data-view="videos" data-route="/videos">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="23 7 16 12 23 17 23 7" />
+                  <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+                </svg>
+              </span>
+              <span class="nav-label">Videos</span>
+            </button>
+
+            <button type="button" class="nav-item" data-view="audio" data-route="/audio">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18V5l12-2v13" />
+                  <circle cx="6" cy="18" r="3" />
+                  <circle cx="18" cy="16" r="3" />
+                </svg>
+              </span>
+              <span class="nav-label">Audio</span>
+            </button>
+
+            <button type="button" class="nav-item" data-view="explore" data-route="/explore">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+                </svg>
+              </span>
+              <span class="nav-label">Explore</span>
+            </button>
+
+            <button type="button" class="nav-item" data-view="search" data-route="/search">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+              </span>
+              <span class="nav-label">Search</span>
+            </button>
+
+            <span class="nav-section-label">Workspace</span>
+            <button type="button" id="nav-mine-btn" class="nav-item hidden" data-admin-only="true" data-view="mine" data-route="/my-posts">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                </svg>
+              </span>
+              <span class="nav-label">My Posts</span>
+            </button>
+
+            <button type="button" class="nav-item" data-view="bookmarks" data-route="/bookmarks">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                </svg>
+              </span>
+              <span class="nav-label">Bookmarks</span>
+            </button>
+
+            <button type="button" id="nav-notifications-btn" class="nav-item hidden" data-admin-only="true" data-view="notifications" data-route="/notifications">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                </svg>
+              </span>
+              <span class="nav-label">Notifications</span>
+              <span id="nav-notif-badge" class="nav-badge hidden" aria-label="Unread notifications">0</span>
+            </button>
+
+            <button type="button" id="nav-settings-btn" class="nav-item hidden" data-admin-only="true" data-view="settings" data-route="/settings">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3" />
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                </svg>
+              </span>
+              <span class="nav-label">Settings</span>
+            </button>
+
+            <button type="button" id="nav-admin-btn" class="nav-item hidden" data-admin-only="true" data-view="admin" data-route="/admin">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </span>
+              <span class="nav-label">Admin</span>
+            </button>
+          </nav>
+
+          <!-- Account Widget -->
+          <div id="sidebar-account-card" class="account-card">
+            <div id="account-signed-out" class="account-signed-out">
+              <p class="account-prompt">Owner sign-in to publish posts, announcements, and manage site content.</p>
+              <button type="button" id="open-auth-btn" class="btn btn-primary btn-block">Owner Sign In</button>
+            </div>
+            <div id="account-signed-in" class="account-signed-in hidden">
+              <div class="account-user-row">
+                <div id="account-avatar" class="avatar" aria-hidden="true">U</div>
+                <div class="account-meta">
+                  <div class="account-name-row">
+                    <span id="account-display-name" class="account-display-name">User</span>
+                    <span id="account-role-badge" class="role-badge hidden">admin</span>
+                  </div>
+                  <span id="account-username" class="account-username">@user</span>
+                </div>
+              </div>
+              <button type="button" id="signout-btn" class="btn btn-ghost btn-sm btn-block">Sign Out</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Main Content -->
+      <main id="main-content" class="main-column" tabindex="-1">
+        <!-- View Header -->
+        <header class="view-header">
+          <div>
+            <h1 id="view-title" class="view-title">Home</h1>
+            <p id="view-subtitle" class="view-subtitle">Create &amp; share across formats with your community.</p>
+          </div>
+          <div id="view-header-actions" class="view-header-actions"></div>
+        </header>
+
+        <!-- Featured Editorial Hero (Home only) -->
+        <section id="home-hero" class="card editorial-hero" aria-label="Featured editorial">
+          <div class="hero-kicker">Editorial Studio &bull; Multi-Format Publishing</div>
+          <h2 class="hero-headline">Publish stories, photography, audio, and video in one focused studio.</h2>
+          <p class="hero-desc">Craft long-form articles, share visual essays, record voice notes, or curate YouTube commentary with built-in SEO metadata and private drafts.</p>
+          <div class="hero-actions">
+            <a href="/articles" class="btn btn-primary btn-sm" data-route="/articles">Browse Articles</a>
+            <a href="/explore" class="btn btn-secondary btn-sm" data-route="/explore">Explore Trending</a>
+            <a href="/about" class="btn btn-ghost btn-sm" data-route="/about">Our Mission</a>
+          </div>
+        </section>
+
+        <!-- Composer (Dashboard, Owner Only) -->
+        <section id="composer-section" class="card composer-card hidden" aria-label="Create a post">
+          <div id="composer-guest-banner" class="guest-banner hidden">
+            <div>
+              <strong>Want to publish?</strong>
+              <span>Sign in or register an account to post messages, blogs, media, and YouTube embeds.</span>
+            </div>
+            <button type="button" id="composer-signin-btn" class="btn btn-primary btn-sm">Sign In</button>
+          </div>
+
+          <form id="composer-form" novalidate>
+            <div class="composer-top-row">
+              <div class="mode-tabs" role="tablist" aria-label="Post type">
+                <button type="button" class="mode-tab active" role="tab" aria-selected="true" data-mode="message">Message</button>
+                <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="blog">Blog</button>
+                <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="photo">Photo</button>
+                <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="video">Video</button>
+                <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="audio">Audio</button>
+                <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="youtube">YouTube</button>
+              </div>
+
+              <label class="visibility-select-wrap" aria-label="Post visibility">
+                <select id="composer-visibility" class="visibility-select">
+                  <option value="public">Public</option>
+                  <option value="private">Private</option>
+                </select>
+              </label>
+            </div>
+
+            <!-- Message Panel -->
+            <div class="mode-panel active" data-panel="message">
+              <label for="message-input" class="sr-only">Message content</label>
+              <textarea id="message-input" class="input textarea" rows="3" placeholder="Share a quick update, thought, or link..." maxlength="10000"></textarea>
+            </div>
+
+            <!-- Blog Panel -->
+            <div class="mode-panel" data-panel="blog">
+              <label for="blog-title-input" class="sr-only">Blog title</label>
+              <input id="blog-title-input" type="text" class="input" placeholder="Article headline..." maxlength="160" />
+              <label for="blog-content-input" class="sr-only">Blog body</label>
+              <textarea id="blog-content-input" class="input textarea" rows="5" placeholder="Write your story or essay..." maxlength="10000"></textarea>
+            </div>
+
+            <!-- Photo Panel -->
+            <div class="mode-panel" data-panel="photo">
+              <div id="photo-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload photo">
+                <input id="photo-file-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden" />
+                <p class="dropzone-title">Drop an image here or click to browse</p>
+                <p class="dropzone-hint">PNG, JPG, WEBP, or GIF up to 25 MB</p>
+              </div>
+              <div id="photo-preview-wrap" class="media-preview-wrap hidden">
+                <img id="photo-preview" alt="Selected photo preview" class="media-preview-img" />
+                <button type="button" id="photo-clear-btn" class="btn btn-xs btn-ghost">Remove Photo</button>
+              </div>
+              <label for="photo-caption-input" class="sr-only">Photo caption</label>
+              <input id="photo-caption-input" type="text" class="input" placeholder="Add a caption (optional)..." maxlength="500" />
+            </div>
+
+            <!-- Video Panel -->
+            <div class="mode-panel" data-panel="video">
+              <div id="video-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload video">
+                <input id="video-file-input" type="file" accept="video/mp4,video/webm,video/quicktime" class="hidden" />
+                <p class="dropzone-title">Drop a video here or click to browse</p>
+                <p class="dropzone-hint">MP4, WebM, or MOV up to 25 MB</p>
+              </div>
+              <div id="video-preview-wrap" class="media-preview-wrap hidden">
+                <video id="video-preview" controls class="media-preview-video"></video>
+                <button type="button" id="video-clear-btn" class="btn btn-xs btn-ghost">Remove Video</button>
+              </div>
+              <label for="video-caption-input" class="sr-only">Video caption</label>
+              <input id="video-caption-input" type="text" class="input" placeholder="Add a description (optional)..." maxlength="500" />
+            </div>
+
+            <!-- Audio Panel -->
+            <div class="mode-panel" data-panel="audio">
+              <div class="audio-controls-row">
+                <button type="button" id="audio-pick-btn" class="btn btn-secondary">Choose Audio File</button>
+                <input id="audio-file-input" type="file" accept="audio/mpeg,audio/wav,audio/ogg,audio/webm,audio/mp4" class="hidden" />
+                <button type="button" id="audio-record-btn" class="btn btn-secondary">
+                  <span id="audio-record-dot" class="record-dot hidden" aria-hidden="true"></span>
+                  <span id="audio-record-label">Record Mic</span>
+                </button>
+                <span id="audio-recording-status" class="recording-status hidden" aria-live="polite">
+                  Recording <strong id="audio-recording-timer">00:00</strong>
+                </span>
+              </div>
+              <div id="audio-preview-wrap" class="media-preview-wrap hidden">
+                <div class="audio-file-row">
+                  <span id="audio-file-name" class="audio-file-name"></span>
+                  <button type="button" id="audio-clear-btn" class="btn btn-xs btn-ghost">Remove</button>
+                </div>
+                <audio id="audio-preview" controls class="media-preview-audio"></audio>
+              </div>
+              <label for="audio-caption-input" class="sr-only">Audio caption</label>
+              <input id="audio-caption-input" type="text" class="input" placeholder="Add a note about this audio (optional)..." maxlength="500" />
+            </div>
+
+            <!-- YouTube Panel -->
+            <div class="mode-panel" data-panel="youtube">
+              <label for="youtube-url-input" class="sr-only">YouTube URL</label>
+              <input id="youtube-url-input" type="url" class="input" placeholder="Paste a YouTube link (watch, youtu.be, shorts)..." />
+              <p id="youtube-status" class="field-hint" aria-live="polite"></p>
+              <div id="youtube-preview-card" class="yt-preview-card hidden">
+                <div class="yt-preview-meta">
+                  <img id="yt-preview-thumb" alt="YouTube thumbnail" class="yt-preview-thumb" />
+                  <div>
+                    <p id="yt-preview-title" class="yt-preview-title"></p>
+                    <p id="yt-preview-channel" class="yt-preview-channel"></p>
+                  </div>
+                </div>
+                <div class="yt-iframe-wrap">
+                  <iframe id="yt-preview-iframe" title="YouTube video preview" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </div>
+              </div>
+              <label for="youtube-caption-input" class="sr-only">YouTube commentary</label>
+              <input id="youtube-caption-input" type="text" class="input" placeholder="Add commentary (optional)..." maxlength="500" />
+            </div>
+
+            <!-- Publishing Metadata & Drafts -->
+            <div class="composer-meta-grid">
+              <div class="form-group">
+                <label for="composer-category" class="form-label">Category</label>
+                <select id="composer-category" class="input">
+                  <option value="General">General</option>
+                  <option value="Technology">Technology</option>
+                  <option value="Design">Design</option>
+                  <option value="Culture">Culture</option>
+                  <option value="Markets">Markets</option>
+                  <option value="Media">Media</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="composer-status" class="form-label">Status</label>
+                <select id="composer-status" class="input">
+                  <option value="published">Publish Now</option>
+                  <option value="draft">Save as Private Draft</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="composer-tags" class="form-label">Tags</label>
+                <input id="composer-tags" type="text" class="input" placeholder="e.g. design, essay, photography" maxlength="160" />
+              </div>
+
+              <div class="form-group">
+                <label for="composer-description" class="form-label">Summary / Description</label>
+                <input id="composer-description" type="text" class="input" placeholder="Short summary for SEO &amp; cards (optional)..." maxlength="300" />
+              </div>
+
+              <div id="composer-alt-text-group" class="form-group composer-meta-full hidden">
+                <label for="composer-alt-text" class="form-label">Alt Text (for accessibility &amp; SEO)</label>
+                <input id="composer-alt-text" type="text" class="input" placeholder="Describe this media for screen readers..." maxlength="200" />
+              </div>
+            </div>
+
+            <div class="composer-footer">
+              <p id="composer-error" class="form-error" role="alert" aria-live="polite"></p>
+              <button type="submit" id="post-submit-btn" class="btn btn-primary">Publish Post</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Feed Toolbar (Dashboard, Explore, My Posts, Bookmarks) -->
+        <section id="feed-controls" class="feed-controls" aria-label="Filter and search posts">
+          <div class="search-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <label for="feed-search-input" class="sr-only">Search posts</label>
+            <input id="feed-search-input" type="search" class="input search-input" placeholder="Search titles, content, or authors..." />
+          </div>
+          <div class="filter-pills" role="group" aria-label="Filter by post type">
+            <button type="button" class="filter-pill active" data-filter="">All</button>
+            <button type="button" class="filter-pill" data-filter="message">Message</button>
+            <button type="button" class="filter-pill" data-filter="blog">Blog</button>
+            <button type="button" class="filter-pill" data-filter="photo">Photo</button>
+            <button type="button" class="filter-pill" data-filter="video">Video</button>
+            <button type="button" class="filter-pill" data-filter="audio">Audio</button>
+            <button type="button" class="filter-pill" data-filter="youtube">YouTube</button>
+          </div>
+        </section>
+
+        <!-- Feed List -->
+        <section id="feed-section" aria-label="Posts feed" aria-live="polite">
+          <div id="feed-list" class="feed-list"></div>
+          <div id="feed-empty" class="card empty-state hidden">
+            <h2 class="empty-title">No posts yet</h2>
+            <p id="feed-empty-desc" class="empty-desc">Be the first to share something or adjust your filters.</p>
+          </div>
+        </section>
+
+        <!-- Single Post Focus & Related Articles -->
+        <section id="single-post-section" class="single-post-section hidden" aria-label="Single post view">
+          <div class="single-post-topbar">
+            <a href="/" class="btn btn-ghost btn-sm" data-route="/">&larr; Back to Feed</a>
+          </div>
+          <div id="single-post-container"></div>
+          <section id="related-articles-section" class="card related-section hidden" aria-label="Related articles">
+            <h2 class="card-title">Related Articles</h2>
+            <div id="related-posts-list" class="related-list"></div>
+          </section>
+        </section>
+
+        <!-- Updates / Announcements View -->
+        <section id="updates-section" class="editorial-page hidden" aria-label="Site updates and announcements" aria-live="polite">
+          <div id="updates-list" class="stack-list"></div>
+          <div id="updates-empty" class="card empty-state hidden">
+            <h2 class="empty-title">No updates yet</h2>
+            <p class="empty-desc">Check back soon for new announcements and site news.</p>
+          </div>
+        </section>
+
+        <!-- About View -->
+        <section id="about-section" class="editorial-page hidden" aria-label="About MediaHub Pro">
+          <article class="card prose-card">
+            <h2 class="card-title">Our Editorial Mission</h2>
+            <p>MediaHub Pro is built for independent writers, photographers, filmmakers, and podcasters who want a calm, distraction-free studio to publish across every medium.</p>
+            <h3>Platform Craft &amp; Architecture</h3>
+            <p>Designed with semantic HTML, accessible keyboard navigation, responsive dark and light themes, and clean server-assisted URL routing, MediaHub Pro keeps creators in control of their words, media, and audience.</p>
+            <ul class="prose-list">
+              <li><strong>Multi-Format Publishing:</strong> Long-form blogs, quick dispatches, high-resolution photography, video, voice notes, and curated YouTube commentary.</li>
+              <li><strong>Editorial Metadata:</strong> Built-in categories, comma-separated tags, SEO summaries, media alt text, and private draft workflows.</li>
+              <li><strong>Community &amp; Moderation:</strong> Likes, threaded comments, bookmarks, real-time notifications, and transparent moderation tools.</li>
+            </ul>
+          </article>
+        </section>
+
+        <!-- Contact View -->
+        <section id="contact-section" class="editorial-page hidden" aria-label="Contact MediaHub Pro">
+          <div id="contact-direct-card" class="card settings-card hidden">
+            <h2 class="card-title">Direct Contact</h2>
+            <p class="card-desc">Reach out directly via email or WhatsApp.</p>
+            <div id="contact-direct-options" class="contact-direct-options"></div>
+          </div>
+
+          <form id="contact-form" class="card settings-card" novalidate>
+            <h2 class="card-title">Send Us a Message</h2>
+            <p class="card-desc">Have a question, editorial pitch, or feedback? Reach out directly to our team.</p>
+            <input type="text" id="contact-honeypot" name="website" class="sr-only" tabindex="-1" autocomplete="off" />
+            <div class="form-group">
+              <label for="contact-name" class="form-label">Name</label>
+              <input id="contact-name" type="text" class="input" maxlength="80" placeholder="Your name" required />
+            </div>
+            <div class="form-group">
+              <label for="contact-email" class="form-label">Email</label>
+              <input id="contact-email" type="email" class="input" maxlength="120" placeholder="you@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="contact-subject" class="form-label">Subject</label>
+              <input id="contact-subject" type="text" class="input" maxlength="160" placeholder="What is this regarding?" required />
+            </div>
+            <div class="form-group">
+              <label for="contact-message" class="form-label">Message</label>
+              <textarea id="contact-message" class="input textarea" rows="5" maxlength="3000" placeholder="Write your message..." required></textarea>
+            </div>
+            <div class="form-actions">
+              <p id="contact-status" class="form-status" aria-live="polite"></p>
+              <button type="submit" id="contact-submit-btn" class="btn btn-primary">Send Message</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Privacy Policy View -->
+        <section id="privacy-section" class="editorial-page hidden" aria-label="Privacy Policy">
+          <article class="card prose-card">
+            <h2 class="card-title">Privacy Policy</h2>
+            <p>We respect your privacy and collect only the information required to operate your MediaHub Pro account and publishing workflow.</p>
+            <h3>Data We Collect</h3>
+            <p>Account credentials (username, display name, email, and securely hashed passwords), posts and uploaded media you choose to publish, and contact form submissions.</p>
+            <h3>Visibility &amp; Draft Controls</h3>
+            <p>Posts marked as <strong>Private</strong> or saved as <strong>Draft</strong> are visible only to you (and site administrators for moderation compliance) and are excluded from public feeds and sitemaps.</p>
+          </article>
+        </section>
+
+        <!-- Terms of Service View -->
+        <section id="terms-section" class="editorial-page hidden" aria-label="Terms of Service">
+          <article class="card prose-card">
+            <h2 class="card-title">Terms of Service</h2>
+            <p>By using MediaHub Pro, you agree to publish original or properly licensed content and to engage respectfully with other creators.</p>
+            <h3>Creator Ownership</h3>
+            <p>You retain full ownership of the articles, photos, videos, and audio you publish on MediaHub Pro. You may edit visibility, move posts to draft, or delete your content at any time.</p>
+            <h3>Community Standards</h3>
+            <p>Spam, harassment, and unlawful content are prohibited and may be hidden or removed by platform moderators.</p>
+          </article>
+        </section>
+
+        <!-- Custom 404 View -->
+        <section id="not-found-section" class="editorial-page hidden" aria-label="Page not found">
+          <div class="card empty-state not-found-card">
+            <span class="not-found-code">404</span>
+            <h2 class="empty-title">Page not found</h2>
+            <p class="empty-desc">The page or article you are looking for does not exist or may have been moved.</p>
+            <a href="/" class="btn btn-primary" data-route="/">Back to Home</a>
+          </div>
+        </section>
+
+        <!-- Notifications View -->
+        <section id="notifications-section" class="hidden" aria-label="Notifications" aria-live="polite">
+          <div id="notifications-list" class="card stack-list"></div>
+          <div id="notifications-empty" class="card empty-state hidden">
+            <h2 class="empty-title">All caught up</h2>
+            <p class="empty-desc">Likes and comments on your posts will appear here.</p>
+          </div>
+        </section>
+
+        <!-- Settings View -->
+        <section id="settings-section" class="settings-grid hidden" aria-label="Account and appearance settings">
+          <div id="settings-auth-gate" class="card empty-state hidden">
+            <h2 class="empty-title">Sign in to manage your account</h2>
+            <p class="empty-desc">Profile and password settings require an active session.</p>
+            <button type="button" id="settings-signin-btn" class="btn btn-primary">Owner Sign In</button>
+          </div>
+
+          <div id="settings-forms" class="settings-forms">
+            <form id="profile-form" class="card settings-card" novalidate>
+              <h2 class="card-title">Profile Settings</h2>
+              <div class="form-group">
+                <label for="profile-display-name" class="form-label">Display Name</label>
+                <input id="profile-display-name" type="text" class="input" maxlength="40" required />
+              </div>
+              <div class="form-group">
+                <label for="profile-bio" class="form-label">Bio</label>
+                <textarea id="profile-bio" class="input textarea" rows="3" maxlength="240" placeholder="Tell others about yourself..."></textarea>
+              </div>
+              <div class="form-group">
+                <label for="profile-avatar-color" class="form-label">Avatar Accent Color</label>
+                <div class="color-row">
+                  <input id="profile-avatar-color" type="color" class="color-picker" value="#6366f1" />
+                  <span id="profile-color-hex" class="color-hex">#6366f1</span>
+                </div>
+              </div>
+              <div class="form-actions">
+                <p id="profile-status" class="form-status" aria-live="polite"></p>
+                <button type="submit" class="btn btn-primary">Save Profile</button>
+              </div>
+            </form>
+
+            <form id="password-form" class="card settings-card" novalidate>
+              <h2 class="card-title">Change Password</h2>
+              <div class="form-group">
+                <label for="current-password" class="form-label">Current Password</label>
+                <input id="current-password" type="password" class="input" autocomplete="current-password" required />
+              </div>
+              <div class="form-group">
+                <label for="new-password" class="form-label">New Password (min 8 chars)</label>
+                <input id="new-password" type="password" class="input" autocomplete="new-password" minlength="8" required />
+              </div>
+              <div class="form-actions">
+                <p id="password-status" class="form-status" aria-live="polite"></p>
+                <button type="submit" class="btn btn-secondary">Update Password</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card settings-card">
+            <h2 class="card-title">Appearance</h2>
+            <p class="card-desc">Choose between Dark and Light mode. Saved automatically to this browser.</p>
+            <div class="theme-switch-group" role="group" aria-label="Theme selection">
+              <button type="button" class="btn btn-secondary theme-choice-btn" data-set-theme="dark">Dark Mode</button>
+              <button type="button" class="btn btn-secondary theme-choice-btn" data-set-theme="light">Light Mode</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Admin View -->
+        <section id="admin-section" class="admin-grid hidden" aria-label="Admin moderation console">
+          <div class="card admin-card admin-toolbar-card">
+            <div class="admin-card-header">
+              <div>
+                <h2 class="card-title">Owner Tools &amp; Backup</h2>
+                <p class="card-desc">Download a consistent snapshot of the SQLite database.</p>
+              </div>
+              <a href="/api/admin/backup" download="media_hub_backup.db" class="btn btn-secondary btn-sm">Download Database Backup</a>
+            </div>
+          </div>
+
+          <div id="admin-overview-cards" class="stats-cards-grid"></div>
+
+          <div class="card admin-card">
+            <div class="admin-card-header">
+              <h2 class="card-title">Announcements Manager</h2>
+            </div>
+            <form id="admin-announcement-form" class="admin-ann-form" novalidate>
+              <div class="modal-form-grid">
+                <div class="form-group">
+                  <label for="admin-ann-title" class="form-label">Title</label>
+                  <input id="admin-ann-title" type="text" class="input" maxlength="140" placeholder="Announcement headline..." required />
+                </div>
+                <div class="form-group">
+                  <label for="admin-ann-badge" class="form-label">Badge</label>
+                  <input id="admin-ann-badge" type="text" class="input" maxlength="24" value="Update" placeholder="Update, Release, Event..." />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="admin-ann-body" class="form-label">Message</label>
+                <textarea id="admin-ann-body" class="input textarea" rows="3" maxlength="1000" placeholder="Write the announcement details..." required></textarea>
+              </div>
+              <div class="form-actions">
+                <p id="admin-ann-error" class="form-error" role="alert" aria-live="polite"></p>
+                <button type="submit" id="admin-ann-submit-btn" class="btn btn-primary btn-sm">Publish Announcement</button>
+              </div>
+            </form>
+            <div id="admin-announcements-list" class="stack-list admin-sublist"></div>
+            <p id="admin-announcements-empty" class="empty-inline hidden">No announcements created yet.</p>
+          </div>
+
+          <div class="card admin-card">
+            <div class="admin-card-header">
+              <h2 class="card-title">Contact Messages Inbox</h2>
+            </div>
+            <div id="admin-contacts-list" class="stack-list"></div>
+            <p id="admin-contacts-empty" class="empty-inline hidden">No contact messages yet.</p>
+          </div>
+
+          <div class="card admin-card">
+            <div class="admin-card-header">
+              <h2 class="card-title">Moderation Reports</h2>
+              <button type="button" id="admin-refresh-btn" class="btn btn-xs btn-ghost">Refresh</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Post</th>
+                    <th>Reporter</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-reports-tbody"></tbody>
+              </table>
+            </div>
+            <p id="admin-reports-empty" class="empty-inline hidden">No moderation reports found.</p>
+          </div>
+
+          <div class="card admin-card">
+            <h2 class="card-title">Users</h2>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>User</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-users-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Right Sidebar (290px) -->
+      <aside class="sidebar-right" aria-label="Feed insights and shortcuts">
+        <div class="sidebar-sticky">
+          <div class="card widget-card">
+            <div class="widget-header">
+              <h2 class="widget-title">Feed Snapshot</h2>
+              <span id="stats-total-badge" class="pill-count">0 posts</span>
+            </div>
+            <ul class="stat-list">
+              <li><span>Messages</span><strong id="stat-message">0</strong></li>
+              <li><span>Blogs</span><strong id="stat-blog">0</strong></li>
+              <li><span>Photos</span><strong id="stat-photo">0</strong></li>
+              <li><span>Videos</span><strong id="stat-video">0</strong></li>
+              <li><span>Audio</span><strong id="stat-audio">0</strong></li>
+              <li><span>YouTube</span><strong id="stat-youtube">0</strong></li>
+            </ul>
+          </div>
+
+          <div class="card widget-card">
+            <h2 class="widget-title">Quick Tips</h2>
+            <ul class="tips-list">
+              <li>Switch between <strong>Public</strong> and <strong>Private</strong> visibility per post.</li>
+              <li>Use <strong>Record Mic</strong> in Audio to capture voice notes directly.</li>
+              <li>Paste any YouTube URL for instant metadata and embed preview.</li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Editorial Footer -->
+    <footer class="editorial-footer">
+      <div class="editorial-footer-inner">
+        <div class="footer-brand">
+          <strong>MediaHub Pro</strong>
+          <span>&copy; 2026 Editorial &amp; Creator Publishing Studio</span>
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="/" data-route="/">Home</a>
+          <a href="/about" data-route="/about">About</a>
+          <a href="/contact" data-route="/contact">Contact</a>
+          <a href="/privacy" data-route="/privacy">Privacy</a>
+          <a href="/terms" data-route="/terms">Terms</a>
+          <a href="/sitemap.xml" target="_blank" rel="noopener noreferrer">Sitemap</a>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+      <button type="button" class="mobile-nav-btn active" data-view="dashboard" aria-label="Dashboard">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </svg>
+        <span>Home</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-view="explore" aria-label="Explore">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+        </svg>
+        <span>Explore</span>
+      </button>
+      <button type="button" class="mobile-nav-btn hidden" data-admin-only="true" data-view="mine" aria-label="My Posts">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+        </svg>
+        <span>Mine</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-view="bookmarks" aria-label="Bookmarks">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+        </svg>
+        <span>Saved</span>
+      </button>
+      <button type="button" class="mobile-nav-btn hidden" data-admin-only="true" data-view="notifications" aria-label="Notifications">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+          <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+        </svg>
+        <span>Alerts</span>
+      </button>
+      <button type="button" class="mobile-nav-btn hidden" data-admin-only="true" data-view="settings" aria-label="Settings">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Auth Modal (Owner Sign In) -->
+  <div id="auth-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="auth-modal-title" class="modal-title">Owner Sign In</h2>
+        <button type="button" id="auth-modal-close" class="icon-btn" aria-label="Close authentication modal">&times;</button>
+      </div>
+
+      <form id="login-form" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="login-identifier" class="form-label">Email or Username</label>
+          <input id="login-identifier" type="text" class="input" autocomplete="username" required />
+        </div>
+        <div class="form-group">
+          <label for="login-password" class="form-label">Password</label>
+          <input id="login-password" type="password" class="input" autocomplete="current-password" required />
+        </div>
+        <p id="login-error" class="form-error" role="alert" aria-live="polite"></p>
+        <button type="submit" id="login-submit-btn" class="btn btn-primary btn-block">Sign In</button>
+
+        <div class="demo-helper">
+          <span>Owner access only. Public account registration is disabled.</span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Post Modal (Owner Only) -->
+  <div id="edit-post-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="edit-post-modal-title">
+    <div class="modal-card modal-card-lg">
+      <div class="modal-header">
+        <h2 id="edit-post-modal-title" class="modal-title">Edit Post</h2>
+        <button type="button" id="edit-post-modal-close" class="icon-btn" aria-label="Close edit post modal">&times;</button>
+      </div>
+      <form id="edit-post-form" novalidate>
+        <div class="form-group">
+          <label for="edit-post-title" class="form-label">Title</label>
+          <input id="edit-post-title" type="text" class="input" maxlength="160" placeholder="Post title (optional for messages)" />
+        </div>
+        <div class="form-group">
+          <label for="edit-post-description" class="form-label">Description / Summary</label>
+          <input id="edit-post-description" type="text" class="input" maxlength="300" placeholder="Short summary for SEO &amp; cards..." />
+        </div>
+        <div class="modal-form-grid">
+          <div class="form-group">
+            <label for="edit-post-category" class="form-label">Category</label>
+            <select id="edit-post-category" class="input">
+              <option value="General">General</option>
+              <option value="Technology">Technology</option>
+              <option value="Design">Design</option>
+              <option value="Culture">Culture</option>
+              <option value="Markets">Markets</option>
+              <option value="Media">Media</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="edit-post-tags" class="form-label">Tags</label>
+            <input id="edit-post-tags" type="text" class="input" maxlength="160" placeholder="e.g. design, essay" />
+          </div>
+          <div class="form-group">
+            <label for="edit-post-status" class="form-label">Status</label>
+            <select id="edit-post-status" class="input">
+              <option value="published">Published</option>
+              <option value="draft">Draft</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="edit-post-visibility" class="form-label">Visibility</label>
+            <select id="edit-post-visibility" class="input">
+              <option value="public">Public</option>
+              <option value="private">Private</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="edit-post-content" class="form-label">Content</label>
+          <textarea id="edit-post-content" class="input textarea" rows="6" maxlength="10000" placeholder="Post body or caption..."></textarea>
+        </div>
+        <p id="edit-post-error" class="form-error" role="alert" aria-live="polite"></p>
+        <div class="modal-footer">
+          <button type="button" id="edit-post-cancel-btn" class="btn btn-ghost">Cancel</button>
+          <button type="submit" id="edit-post-submit-btn" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Report Modal -->
+  <div id="report-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="report-modal-title" class="modal-title">Report Post</h2>
+        <button type="button" id="report-modal-close" class="icon-btn" aria-label="Close report modal">&times;</button>
+      </div>
+      <form id="report-form" novalidate>
+        <div class="form-group">
+          <label for="report-reason" class="form-label">Why are you reporting this post?</label>
+          <textarea id="report-reason" class="input textarea" rows="3" maxlength="300" placeholder="Describe the issue (spam, harassment, inappropriate content)..." required></textarea>
+        </div>
+        <p id="report-error" class="form-error" role="alert" aria-live="polite"></p>
+        <div class="modal-footer">
+          <button type="button" id="report-cancel-btn" class="btn btn-ghost">Cancel</button>
+          <button type="submit" id="report-submit-btn" class="btn btn-danger">Submit Report</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Region -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="/public/js/app.js"></script>
+</body>
+</html>
