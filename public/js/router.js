@@ -183,6 +183,9 @@ export function resolveRoute(rawPath) {
   if (postMatch) {
     return { view: 'post', postId: Number(postMatch[1]), path: pathname, query: url.searchParams };
   }
+  if (pathname === '/owner-login') {
+    return { view: 'dashboard', postId: null, path: '/', query: url.searchParams, openOwnerLogin: true };
+  }
   const mapped = ROUTE_TO_VIEW[pathname];
   if (mapped) {
     return { view: mapped, postId: null, path: pathname, query: url.searchParams };
