@@ -1,0 +1,59 @@
+{
+  "hero": {
+    "eyebrow": "Editorial Studio \u2022 Multi-Format Publishing",
+    "title": "Publish stories, photography, audio, and video in one focused studio.",
+    "subtitle": "Craft long-form articles, share visual essays, record voice notes, or curate YouTube commentary with built-in SEO metadata and private drafts."
+  },
+  "about": {
+    "mission": {
+      "title": "Our Editorial Mission",
+      "body": "MediaHub Pro is built for independent writers, photographers, filmmakers, and podcasters who want a calm, distraction-free studio to publish across every medium."
+    },
+    "craft": {
+      "title": "Platform Craft & Architecture",
+      "body": "Designed with semantic HTML, accessible keyboard navigation, responsive dark and light themes, and clean server-assisted URL routing, MediaHub Pro keeps creators in control of their words, media, and audience."
+    },
+    "highlights": [
+      {
+        "label": "Multi-Format Publishing:",
+        "text": "Long-form blogs, quick dispatches, high-resolution photography, video, voice notes, and curated YouTube commentary."
+      },
+      {
+        "label": "Editorial Metadata:",
+        "text": "Built-in categories, comma-separated tags, SEO summaries, media alt text, and private draft workflows."
+      },
+      {
+        "label": "Community & Moderation:",
+        "text": "Likes, threaded comments, bookmarks, real-time notifications, and transparent moderation tools."
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "intro": "We respect your privacy and collect only the information required to operate your MediaHub Pro account and publishing workflow.",
+    "sections": [
+      {
+        "heading": "Data We Collect",
+        "body": "Account credentials (username, display name, email, and securely hashed passwords), posts and uploaded media you choose to publish, and contact form submissions."
+      },
+      {
+        "heading": "Visibility & Draft Controls",
+        "body": "Posts marked as Private or saved as Draft are visible only to you (and site administrators for moderation compliance) and are excluded from public feeds and sitemaps."
+      }
+    ]
+  },
+  "terms": {
+    "title": "Terms of Service",
+    "intro": "By using MediaHub Pro, you agree to publish original or properly licensed content and to engage respectfully with other creators.",
+    "sections": [
+      {
+        "heading": "Creator Ownership",
+        "body": "You retain full ownership of the articles, photos, videos, and audio you publish on MediaHub Pro. You may edit visibility, move posts to draft, or delete your content at any time."
+      },
+      {
+        "heading": "Community Standards",
+        "body": "Spam, harassment, and unlawful content are prohibited and may be hidden or removed by platform moderators."
+      }
+    ]
+  }
+}
