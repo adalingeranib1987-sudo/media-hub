@@ -45,7 +45,7 @@ VALID_STATUSES = frozenset({"published", "draft"})
 SPA_ROUTES = frozenset({
     "/", "/articles", "/blog", "/photos", "/videos", "/audio", "/updates",
     "/explore", "/my-posts", "/bookmarks", "/notifications", "/settings",
-    "/admin", "/about", "/contact", "/search", "/privacy", "/terms",
+    "/admin", "/about", "/contact", "/search", "/privacy", "/terms", "/owner-login",
 })
 
 
